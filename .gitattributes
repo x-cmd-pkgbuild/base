@@ -1,0 +1,2 @@
+# 仓里不放二进制（工具链是 URL+sha256 现场下；.apk 是 release 资产）
+# ⇒ 源码包只带 Dockerfile / 输入清单 / 构建脚本
