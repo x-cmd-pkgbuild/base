@@ -1,0 +1,28 @@
+# base 镜像的**输入清单** —— 复原这个镜像的唯一依据
+#
+# 每个输入：版本 + 来源 + sha256（能算的都算）。
+# 构建时逐个校验 ⇒ 不符就失败。
+#
+# **二进制不进仓**：需要 vendored 的包（.deb）作为 **release 资产**，
+# 构建时从 release 取（fetch.sh）+ 校验 sha256 ⇒ 清单里记资产名与 sha256。
+#
+# —— 多架构：每个架构一份镜像（同一个 tag，manifest list）⇒ 每个架构各一份清单
+#    （本文件记 linux/x86_64；arm64 的差异列在下面）
+
+# —— base 操作系统 ——
+# Debian 12 (bookworm) · glibc ⇒ 与我们 linux 产物的目标 libc 一致（宿主与目标同源，少一层坑）
+# digest 待填（docker buildx imagetools inspect debian:12）
+debian 12 <digest>
+
+# —— 工具链：按 URL + sha256 现场下 ——
+# rust（rustup 自带 dist 的 sha256 校验 ⇒ 这里只记版本）
+rust 1.100.1
+
+# zig
+# https://ziglang.org/download/0.17.1/shasums.txt
+zig 0.17.1 x86_64-linux   https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz    3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+zig 0.17.1 aarch64-linux  https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz   a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
+
+# —— 要 vendored 的 deb（**release 资产**，不进仓）——
+# 工具链之外的构建必需品：ca-certificates curl xz tar coreutils gcc musl-tools
+# 资产名与 sha256 待填（fetch.sh 从 release 取 + 校验）
