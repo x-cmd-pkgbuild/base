@@ -28,7 +28,7 @@ RUN curl -fsSLo /tmp/rustup-init \
 RUN set -eux; cd /tmp \
  && case "$TARGETARCH" in \
       amd64) Z=zig-x86_64-linux-${ZIG_VERSION}.tar.xz;  ZSUM=3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a ;; \
-      arm64) Z=zig-aarch64-linux-${ZIG_VERSION}.tar.zx;  ZSUM=a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795 ;; \
+      arm64) Z=zig-aarch64-linux-${ZIG_VERSION}.tar.xz;  ZSUM=a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795 ;; \
     esac \
  && curl -fsSLO "https://ziglang.org/download/${ZIG_VERSION}/$Z" \
  && echo "$ZSUM  $Z" | sha256sum -c - \
